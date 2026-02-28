@@ -1,0 +1,284 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+*{
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+:root{
+    --body-color: #3862B0;
+    --nav-bar-color: #ffffff;
+    --nav-bar-links: #203763;
+    --footer-color: #d8d5d5;
+    --header-1: #ffffff;
+    --boton-comun: #203763;
+}
+
+body{
+    background-color: var(--body-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+nav{
+    height: 10vh;
+    width: 100%;
+    background-color: var(--nav-bar-color);
+    display: flex;
+    align-items: center;
+}
+
+.nav-bar{
+    width: 100%;
+    display:flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+}
+
+.nav-bar a{
+    font-family: "Roboto", sans-serif;
+    color: var(--nav-bar-links);
+    font-size: 25px;
+    text-decoration: none;
+    font-weight: bolder;
+}
+
+.menu-links{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.menu-links li{
+    list-style: none;
+}
+
+.menu-links a{
+    font-family: "Roboto", sans-serif;
+    color: var(--nav-bar-links);
+    font-size: 20px;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 10px;
+    position: relative;
+}
+
+.menu-links a::after{
+    content: "";
+    background-color:#0079b1;
+    position: absolute;
+    height: 3px;
+    width: 0%;
+    left: 0;
+    bottom: -5px;
+    transition: 0.3s;
+}
+
+.menu-links a:hover::after{
+    width: 100%;
+}
+
+.boton-prueba{
+    padding: 10px 25px;
+    font-size: 18px;
+    background: linear-gradient(45deg, #25437c, #26447c, #305396, #3C67B9, #4170C9);
+    font-family: "Roboto", sans-serif;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.5s ease;
+}
+
+.boton-prueba:hover{
+    box-shadow: 0 0 10px rgb(116, 188, 221);
+}
+
+.main-body{
+    flex: 1;
+    position: relative;
+    padding: 40px 40px;
+    max-width: 1200px;
+}
+
+.header-1 h1{
+    padding-left:50px;
+    font-size: 80px;
+    font-family: "DM Serif Text", serif;
+    line-height: 75px;
+    letter-spacing: 3px;
+    color: var(--header-1);
+    text-shadow:0px 4px 10px black;
+}
+
+.vector-1{
+    position: absolute;
+    right: -15%;
+    bottom: -17%;
+    width: 65%;
+    max-width: 780px;
+}
+
+.vector-1 img{
+    width: 100%;
+    height: auto;
+}
+
+.header-subtitle h2{
+    padding-left:50px;
+    font-size: 30px;
+    font-family: "DM Serif Text", serif;
+    letter-spacing: 3px;
+    color: var(--header-1);
+    margin-top: 20px;
+}
+
+.boton-conoce-mas button{
+    padding: 12px 28px;
+    margin-left: 50px;
+    margin-top: 30px;
+    font-family: "DM Serif Text", serif;
+    font-size: 28px;
+    background: var(--boton-comun);
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+    color: #ffffff;
+    font-weight: 500;
+}
+footer{
+    background-color: var(--footer-color);
+    padding: 30px;
+}
+
+.footer{
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.footer-header-1 h2,
+.footer-header-2 h2{
+    font-family: "DM Serif Text", serif;
+    margin-bottom: 15px;
+    margin-top: 20px;
+}
+
+.redes-sociales{
+    display: flex;
+    gap: 15px;
+}
+
+.redes-sociales img{
+    width: 50px;
+    height: auto;
+}
+
+.subseccion-header2{
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.footer-text h3{
+    font-family: "Roboto", sans-serif;
+    font-weight: 400;
+}
+
+/* a partir de esta parte, escribi los media querys para tanto tablet como celular */
+
+/*media query para tablet*/
+@media (max-width: 1024px){
+
+    .main-body{
+        padding: 60px 40px;
+    }
+
+    .header-1 h1{
+        font-size: 60px;
+        line-height: 60px;
+    }
+
+    .header-subtitle h2{
+        font-size: 26px;
+    }
+
+    .vector-1{
+        position: relative;
+        width: 70%;
+        max-width: 520px;
+        margin: 40px auto 0 auto;
+    }
+}
+
+/*media query para celular*/
+@media (max-width: 768px){
+
+    nav{
+        height: auto;
+        padding: 10px 0;
+    }
+
+    .nav-bar{
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .menu-links{
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .main-body{
+        padding: 40px 20px;
+        text-align: center;
+    }
+
+    .header-1 h1{
+        font-size: 42px;
+        line-height: 45px;
+    }
+
+    .vector-1{
+        position: relative;
+        width: 100%;
+        right: 0;
+        bottom: 0;
+        margin-top: 30px;
+    }
+
+    .header-subtitle h2{
+        font-size: 22px;
+    }
+
+    .boton-conoce-mas button{
+        font-size: 22px;
+    }
+
+    .footer{
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+    }
+
+    .subseccion-header2{
+        justify-content: center;
+    }
+
+    .header-1 h1,
+    .header-subtitle h2,
+    .boton-conoce-mas{
+        padding-left: 0;
+        margin-left: 0;
+        text-align: center;
+    }
+}
+
+
